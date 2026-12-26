@@ -1,0 +1,33 @@
+{
+  "title": "Lean 4 Formalization of Sharp Bounds and Corrections for Power-of-Two Cycle Avoidance in Cubic Graph Expansions",
+  "version": "1.0.0",
+  "description": "<p>Daniel Garcia’s <em>Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)</em> (<a href=\"https://arxiv.org/abs/2609.04686v1\">arXiv:2609.04686v1</a>) studies cycle avoidance by vertex replacement. For the fixed gadget library of Section 6, Proposition 6.1 gives 78 as the minimum order of an expansion avoiding 4-, 8- and 16-cycles on a square-free cubic base with at most 12 vertices.</p><p>This Lean 4 candidate addresses that restriction and the general girth exclusion in the introduction. For finite simple cubic bases, Daniel Garcia’s Section 6 library allows a bare vertex, a triangle, H₇ or H₇′ at each vertex, with arbitrary attachment bijections. The least order of a base containing a 4-cycle that admits an expansion avoiding 4-, 8- and 16-cycles is 14, with no bound on expansion size. Among nonempty bases of order at most 12, even allowing squares, the minimum order of such an expansion is 78. Among these nonempty cubic bases of order at most 12, only the Petersen graph with one vertex replaced by a triangle attains 78, up to base isomorphism. For uniform H₁₅ replacement the minimum base girth compatible with simultaneous avoidance of 4-, 8-, 16-, 32- and 64-cycles is 11. Finally, every simple graph on 10 or 11 vertices with eight vertices of degree three and all others of degree two has a 4- or 8-cycle. No connectivity or terminal separation is required.</p><p>Uniqueness concerns the attaining base in the bounded problem. The unrestricted minimum for cubic graphs, the full gadget classification and the general conjecture are outside scope.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Goldstick, David I.",
+      "orcid": "0009-0000-3722-2887"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "graph theory",
+    "formal verification",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2609.04686v1",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25421254",
+      "relation": "isDerivedFrom",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

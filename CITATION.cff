@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this formalization if you use it."
+title: "Lean 4 Formalization of Sharp Bounds and Corrections for Power-of-Two Cycle Avoidance in Cubic Graph Expansions"
+version: "1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/innov8ion/cubic-graph-expansion-bounds"
+authors:
+  - family-names: "Goldstick"
+    given-names: "David I."
+    orcid: "https://orcid.org/0009-0000-3722-2887"
+references:
+  - type: article
+    title: "Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+    authors:
+      - family-names: "Garcia"
+        given-names: "Daniel"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2609.04686v1"

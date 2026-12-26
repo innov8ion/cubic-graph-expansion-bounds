@@ -1,0 +1,259 @@
+version: "v0.4"
+project:
+  name: "Sharp Bounds and Corrections for Power-of-Two Cycle Avoidance in Cubic Graph Expansions"
+  description: "For finite simple cubic bases, Daniel Garcia’s Section 6 library allows a bare vertex, a triangle, H₇ or H₇′ at each vertex, with arbitrary attachment bijections. The least order of a base containing a 4-cycle that admits an expansion avoiding 4-, 8- and 16-cycles is 14, with no bound on expansion size. Among nonempty bases of order at most 12, even allowing squares, the minimum order of such an expansion is 78. Among these nonempty cubic bases of order at most 12, only the Petersen graph with one vertex replaced by a triangle attains 78, up to base isomorphism. For uniform H₁₅ replacement the minimum base girth compatible with simultaneous avoidance of 4-, 8-, 16-, 32- and 64-cycles is 11. Finally, every simple graph on 10 or 11 vertices with eight vertices of degree three and all others of degree two has a 4- or 8-cycle. No connectivity or terminal separation is required."
+  authors: ["David I. Goldstick"]
+  responsible_maintainers: ["David I. Goldstick"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C35"]
+sources:
+  - title: "Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+    type: "paper"
+    authors: ["Daniel Garcia"]
+    id: "arXiv:2609.04686v1"
+    location: "https://arxiv.org/abs/2609.04686v1"
+    relationship: "adapts"
+    note: "We strengthen the bounded result of Proposition 6.1 and the order-10 and order-11 cycle exclusions of Proposition 6.2. The sharp square and girth bounds address separate assertions in the proof of Proposition 6.1 and the introduction. Daniel Garcia was notified on December 21, 2026. No endorsement is implied."
+    license: "CC-BY-4.0"
+    author_endorsement: "other"
+  - title: "Three graphs and the Erdős–Gyárfás conjecture"
+    type: "paper"
+    authors: ["Geoffrey Exoo"]
+    id: "arXiv:1403.5636"
+    location: "https://arxiv.org/abs/1403.5636"
+    relationship: "background"
+    note: "Source of the replacement construction and 78-vertex example. We specify a working orientation explicitly."
+  - title: "New small regular graphs of given girth: the cage problem and beyond"
+    type: "paper"
+    authors: ["Geoffrey Exoo", "Jan Goedgebeur", "Jorik Jooken", "Louis Stubbe", "Tibo Van den Eede"]
+    id: "arXiv:2511.07247v3"
+    location: "https://arxiv.org/abs/2511.07247v3"
+    relationship: "background"
+    note: "Source of the 2,048-vertex auxiliary graph for the girth construction. Lean checks cubicity and girth at least 17 for the supplied table. Its identification with the published graph is outside the proof."
+  - title: "Vertex-replacement constructions avoiding power-of-two cycles"
+    type: "paper"
+    authors: ["Alp Albayrak"]
+    id: "doi:10.5281/zenodo.24735880"
+    location: "https://doi.org/10.5281/zenodo.24735880"
+    relationship: "background"
+    note: "Version 1.2 gives the necessary girth bound, a connected three-terminal classification and a related computational lower bound allowing base squares with a different library."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000172&version=1"
+    relationship: "extends"
+    note: "David I. Goldstick’s earlier Lean work supplies graph definitions and proof dependencies. This candidate has a separate set of compared statements."
+status:
+  scope: >-
+    Six targets for finite simple graphs. With Section 6's four choices and arbitrary
+    attachment bijections, the least order of a cubic base containing a square with some
+    expansion avoiding 4-, 8- and 16-cycles is 14. With the same choices and exclusions,
+    the least expanded order on nonempty cubic bases of order at most 12 is 78, with a
+    unique attaining base up to isomorphism and no girth restriction. Disconnected bases
+    are allowed. For cubic bases with bijective uniform H₁₅ wiring, joint avoidance of
+    4-, 8-, 16-, 32- and 64-cycles in the expansion requires base girth at least 11,
+    and 11 is attained. On 10 or 11 vertices with eight vertices of degree three and all
+    others of degree two, the targets force a 4- or 8-cycle without terminal separation
+    or connectivity.
+    We do not classify wirings, minimize over arbitrary cubic graphs, prove the entire gadget
+    census or settle the Erdős–Gyárfás conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Codex in T3 Code"
+      tool_setup: "Lean 4.37.0, Mathlib, Python and CaDiCaL. GPT-6.3 Astra High drafted the statements and integrated prior Lean proofs. Claude Opus 5.5 Extra High conducted automated Stage 2 reviews in T3 Code."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Mac and hosted inference"
+      prompting_notes: "Separate the two order minima, state sharpness in both directions, and test whether labelling could remove an eligible graph."
+  spend_usd: "subscription-based"
+  notes: "The maintainer selected the scope. AI assisted with statement design, proof development and checks."
+fidelity:
+  divergences: >-
+    The square minimum is a separate consequence and correction to the unrestricted rationale
+    in the proof of Proposition 6.1. The proposition itself restricts to square-free bases.
+    Our 78 target removes that restriction and excludes the empty base. Only base uniqueness
+    is asserted. The labelled example fixes one wiring, independently of the universal part.
+    Section 6 uses labels 0,1,2 for the ports. At a bare vertex these all attach to its sole
+    live vertex. For each H7 choice of neighbour facing u, we allow both orders of v and w.
+    Their symmetry is explained in the README and is not a separate Lean target.
+    Unused labels are removed before counting vertices or testing cycles.
+    H7 prime is specified by an edge list with a common neighbour of its three terminals and a triangle
+    on the other three nonterminals. The paper describes it by symmetry and path sets.
+    The square minimum does not require an expansion of order 78 or a specified construction.
+    The sharp girth statement corrects the general exclusion in the abstract and introduction,
+    leaving the conditional counting lemma intact. It quantifies over every bijective H₁₅ wiring
+    for necessity and some wiring for attainment. Exponents zero and one are harmless because
+    simple cycles have at least three edges. The supporting window lemma concerns lengths on a
+    common label type, without identifying the projection of a particular cycle.
+    The supporting H₁₅ interval uses additive inequalities for a walk cut at one edge
+    and a union over tours. Local library path lengths include one extra edge for a link.
+    The supporting row-order lemma permits permutations within two label classes.
+    Taking one class empty gives unrestricted row ordering.
+    We read the last clauses of Proposition 6.2 as exclusions among graphs without 4- or
+    8-cycles. We drop the distance conditions and allow disconnected graphs. We assume no
+    external classification, solver result or path-spread bound. No priority claim.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "GPT-6.3-Astra High drafted this Stage 2 candidate. On December 20, 2026, from 9:40:04 to 9:45:37 p.m. CST, Claude Opus 5.5 Extra High conducted the first independent automated audit in a fresh context. The statements received PASS and the record received FAIL because the Zenodo summary of Proposition 6.1 omitted the base order bound. The audited statements and comparator are pinned unchanged. On December 20, 2026 at 9:51:40 p.m. CST, a fresh Claude Opus 5.5 Extra High record-only recheck returned PASS. The metadata disclosed the earlier verdicts and the reason for the correction, so this automated recheck was not fully blind. The Stage 2 verdicts concern the statements and draft record. On December 20, 2026, from 10:22:55 to 10:30:49 p.m. CST, an independent automated Stage 4 record-only audit by Claude Opus 5.5 (configured at Extra High) returned FAIL. No statement verdict was requested. Four comments omitted hypotheses or attributed attainment to the lower-bound lemma. The comments were corrected. On December 20, 2026, from 10:36:38 PM to 10:42:00 PM Central, a fresh Claude Opus 5.5 reviewer configured at Extra High returned PASS on the corrected record. This automated review checked the completed Lean sources, README and metadata against the paper. The review history was withheld. It did not repeat the statement audit."
+alignment:
+  namespace: "SmallGraphsPowerCycles"
+  inventory: "all-results"
+  statements:
+    - source: "arXiv:2609.04686v1, Section 1, equation (1), elementary reformulation via f(k)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Theorem 2.1 (also abstract, introduction and Table 1), orders through 23"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Section 2.1, Table 1 caption, four-cycle bound"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Section 2.1, existence of a labelling satisfying the lexicographic row constraints"
+      lean: "Garcia.Terminal.orderExists"
+      module: "SmallGraphsPowerCycles.Lemmas.TerminalCore"
+      status: "adapted"
+      note: "The symmetry lemma orders rows within two label classes, used here for the two degrees. Taking a single class recovers the unrestricted row order. It is a supporting lemma, not a compared target."
+    - source: "arXiv:2609.04686v1, Section 2.1 general SAT encoding soundness and validation runs, and Remark 2.3, minimal-counterexample reductions"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Lemma 3.2, window lemma"
+      lean: "SmallGraphsPowerCycles.windowLemma"
+      module: "SmallGraphsPowerCycles.Lemmas.Window"
+      status: "adapted"
+      note: "Supporting lemma for cubic bases with any internal graphs on a common label type and any attachment map. It characterizes possible lengths via internal cycles or base cycles with simple internal paths. Individual cycle projection is omitted. No separate comparison."
+    - source: "arXiv:2609.04686v1, Section 3, H7 and H15 cycle spectra, avoidance of powers of two and terminal path lengths"
+      lean: "SmallGraphsPowerCycles.gadgetSpectra"
+      module: "SmallGraphsPowerCycles.Lemmas.Spectra"
+      status: "proved"
+      note: "Supporting lemma for the spectra and path sets, without a separate comparison. Avoidance follows from the spectra."
+    - source: "arXiv:2609.04686v1, Section 3, H15 interval formula"
+      lean: "SmallGraphsPowerCycles.pathInterval, SmallGraphsPowerCycles.exactWindow"
+      module: "SmallGraphsPowerCycles.Lemmas.Bounds"
+      status: "adapted"
+      note: "Supporting lemmas for bijective H15 wiring. They express the interval by additive inequalities for cut walks and attainable window lengths. No separate comparison."
+    - source: "arXiv:2609.04686v1, Proposition 4.1 (also abstract and introduction)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Theorem 4.2 (also abstract, introduction and Appendix A construction)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Remark 4.3, G78"
+      lean: "SmallGraphsPowerCycles.uniqueBase"
+      module: "Solution"
+      status: "partial"
+      note: "For Remark 4.3, one explicit wiring on the split Petersen base gives a cubic expansion on 78 vertices with no cycle of length 4, 8 or 16. It leaves one vertex of the base triangle bare and uses eleven H7 copies. We do not identify this wiring with the literal orientation of the drawing."
+    - source: "arXiv:2609.04686v1, Remark 4.3, G420, literal orientation and count of valid orientations, and proof of Proposition 4.1, all 144 Hamiltonian cycles"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Theorem 5.1 (also abstract and introduction), general bound and f(6)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Lemma 5.2, counting obstruction"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Abstract and introduction, exclusion of bases of girth at most 13"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "For bijective H15 replacement avoiding 4-, 8-, 16-, 32- and 64-cycles, sharpGirth excludes all base cycles of length at most 10 and exhibits a successful base of girth 11. This contradicts the universal exclusion through girth 13. The conditional counting lemma has a separate hypothesis."
+    - source: "this formalization, sharp base girth for the uniform H15 replacement in arXiv:2609.04686v1, Sections 3 and 5"
+      lean: "SmallGraphsPowerCycles.sharpGirth"
+      module: "Solution"
+      status: "proved"
+      note: "For every finite simple cubic base and every bijective H15 wiring, simultaneous avoidance of cycles of lengths 4, 8, 16, 32 and 64 in the expansion forces every base cycle to have length at least 11. Some finite simple cubic base of girth exactly 11 admits a bijective H15 wiring whose expansion is cubic and avoids all five lengths. Albayrak v1.2, Section 2 after Lemma 4, gives the necessary bound."
+    - source: "arXiv:2609.04686v1, Section 5, exponent comparison, explicit numerical thresholds for 64, cage counts, AGL examples, edge counts and orientation tests"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Proposition 6.1 (also abstract and introduction), optimal order 78 and uniqueness of base"
+      lean: "SmallGraphsPowerCycles.optimum, SmallGraphsPowerCycles.uniqueBase"
+      module: "Solution"
+      status: "adapted"
+      note: "For Proposition 6.1 we allow all nonempty finite simple cubic bases of order at most 12, including those with squares. With bare vertices, triangles, H7 and H7 prime and arbitrary port bijections, the least expanded order avoiding 4-, 8- and 16-cycles is 78. Among these bases of order at most 12, only the Petersen graph with a vertex replaced by a triangle attains 78, up to base isomorphism. No wiring uniqueness is asserted."
+    - source: "this formalization, sharp base order addressing the square exclusion in the proof of arXiv:2609.04686v1, Proposition 6.1"
+      lean: "SmallGraphsPowerCycles.squareMinimum"
+      module: "Solution"
+      status: "proved"
+      note: "The least order of a finite simple cubic base containing a 4-cycle and admitting some expansion without 4-, 8- or 16-cycles is 14. The choices are bare, triangle, H7 and H7 prime with arbitrary port bijections. There is no expansion size or connectivity restriction."
+    - source: "arXiv:2609.04686v1, Proposition 6.2, order 11 with 3 attachments"
+      lean: "SmallGraphsPowerCycles.threeTerminals"
+      module: "Solution"
+      status: "adapted"
+      note: "Every simple graph on 11 vertices with exactly 3 degree-two vertices and all other degrees three contains a 4- or 8-cycle. We allow adjacent terminals, common neighbours and disconnected graphs."
+    - source: "arXiv:2609.04686v1, Proposition 6.2, order 10 with 2 attachments"
+      lean: "SmallGraphsPowerCycles.twoTerminals"
+      module: "Solution"
+      status: "adapted"
+      note: "Every simple graph on 10 vertices with exactly 2 degree-two vertices and all other degrees three contains a 4- or 8-cycle. We allow adjacent terminals, common neighbours and disconnected graphs."
+    - source: "arXiv:2609.04686v1, Proposition 6.2, vertex gadget exclusions and classification at 5, 7 and 9 and edge gadget counts and exclusions at 4, 6 and 8"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No exhaustive classification or exclusion at these orders is targeted."
+    - source: "arXiv:2609.04686v1, Section 6, path lengths for bare vertices, triangles, H7 and H7 prime"
+      lean: "Garcia.Library.localSpec"
+      module: "SmallGraphsPowerCycles.Lemmas.Library"
+      status: "adapted"
+      note: "Supporting lemma for the four fixed edge lists. The internal path lengths are expressed with one added for a link. No separate comparison."
+    - source: "arXiv:2609.04686v1, Section 6, proposed two-terminal route and observed forbidden cycles"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The general path-spread argument and the search observation are outside scope."
+    - source: "arXiv:2609.04686v1, Proposition 7.1, short even cycles through order 19"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Section 7, lower bound 20 for the proposed base"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Remark 7.2, congruence obstruction"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Section 8, computational checks of graph data and DRAT certificates"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+    - source: "arXiv:2609.04686v1, Appendix A, exchange of v and w, 12 chord choices and coverage of 90 cycles"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Outside the scope of this submission."
+acknowledgements: "Daniel Garcia for the library and window method, Geoffrey Exoo for the graph constructions, and the authors of the prior results and computations cited in the README."
